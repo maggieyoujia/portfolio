@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff9f7" />
+  <title>Maggie Youjia Yu — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sticker-layout.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="home" id="home">
+    <header class="portfolio-header">
+      <h1>Maggie Youjia Yu Portfolio · 2026</h1>
+    </header>
+    <nav class="portfolio-nav" aria-label="Portfolio sections">
+      <button class="nav-link" data-open="about">About me</button>
+      <button class="nav-link" data-open="contact">Contact</button>
+      <button class="nav-link" data-open="design">Designs</button>
+      <button class="nav-link" data-open="films">Short films</button>
+      <button class="nav-link" data-open="writing">Writings</button>
+      <button class="nav-link" data-open="marketing">Events &amp; Marketing</button>
+    </nav>
+    <section class="hero" aria-label="Portfolio home">
+      <div class="laptop-wrap">
+        <img class="laptop" src="assets/macbook/Laptop_illustration.png" alt="A hand-drawn MacBook with portfolio stickers on its lid" />
+        <div class="sticker-field" aria-label="Portfolio sections">
+          <button class="image-sticker sticker-about" data-open="about" aria-label="Open About page"><img class="sticker-background" src="assets/about/Aboutme_sticker.png" alt="" /><img class="sticker-title-image" src="assets/text/Aboutme_text.png" alt="" /></button>
+          <button class="image-sticker sticker-design" data-open="design" aria-label="Open Design projects"><img class="sticker-background" src="assets/design/Designs_sticker.png" alt="" /><img class="sticker-title-image" src="assets/text/Designs_text.png" alt="" /></button>
+          <button class="image-sticker sticker-films" data-open="films" aria-label="Open Short Films"><img class="sticker-background" src="assets/films/Shortfilms_sticker.png" alt="" /><img class="sticker-title-image" src="assets/text/Shortfilms_text.png" alt="" /></button>
+          <button class="image-sticker sticker-marketing" data-open="marketing" aria-label="Open Marketing and Events"><img class="sticker-background" src="assets/marketing/Marketing_sticker.png" alt="" /></button>
+          <button class="image-sticker sticker-writing" data-open="writing" aria-label="Open Writings"><img class="sticker-background" src="assets/writing/Writings_sticker.png" alt="" /><img class="sticker-title-image" src="assets/text/Writings_text.png" alt="" /></button>
+          <button class="image-sticker sticker-contact" data-open="contact" aria-label="Open Contact and CV"><img class="sticker-background" src="assets/contact/Contact_sticker.png" alt="" /><img class="sticker-title-image" src="assets/text/Contact_text.png" alt="" /></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="sheet-top"><button class="back-button" id="close-detail">← BACK TO THE LAPTOP</button><span class="sheet-index" id="sheet-index"></span></div>
+      <div class="sheet-content" id="sheet-content"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

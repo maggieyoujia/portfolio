@@ -1,0 +1,467 @@
+/* OUTSIDE BACKGROUND — edit this hex color (example: #FEDFE1). */
+:root {
+  --outside-background: #A5DEE4;
+  --serif: Baskerville, 'Baskerville Old Face', Georgia, serif;
+  --sans: Baskerville, 'Baskerville Old Face', Georgia, serif;
+  --mono: Baskerville, 'Baskerville Old Face', Georgia, serif;
+}
+
+body {
+  background: var(--outside-background);
+}
+
+/* Simple portfolio header and section navigation. */
+.portfolio-header {
+  position: fixed;
+  z-index: 12;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .65em;
+  padding: 22px clamp(24px, 4vw, 60px);
+  color: #41383a;
+  pointer-events: none;
+}
+
+.portfolio-header h1 {
+  margin: 0;
+  font: 400 clamp(17px, 1.8vw, 25px)/1.1 Baskerville, 'Baskerville Old Face', Georgia, serif;
+  letter-spacing: 0;
+}
+
+.portfolio-nav {
+  position: fixed;
+  z-index: 12;
+  top: 50%;
+  left: clamp(18px, 2.2vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 138px;
+  transform: translateY(-50%);
+}
+
+.portfolio-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: #41383a55;
+}
+
+.portfolio-nav .nav-link {
+  border: 0;
+  padding: 8px 8px 8px 12px;
+  background: transparent;
+  color: #41383a;
+  font: 10px var(--mono);
+  letter-spacing: .035em;
+  text-align: left;
+  opacity: .76;
+  transition: opacity .18s ease, border-color .18s ease, padding-left .18s ease;
+}
+
+.portfolio-nav .nav-link:hover,
+.portfolio-nav .nav-link:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .portfolio-header {
+    padding: 15px 18px;
+  }
+
+  .portfolio-nav {
+    top: 56px;
+    left: 0;
+    right: 0;
+    width: auto;
+    flex-direction: row;
+    gap: 4px;
+    padding: 6px 12px 10px;
+    overflow-x: auto;
+    transform: none;
+    scrollbar-width: none;
+    background: color-mix(in srgb, var(--outside-background) 88%, white);
+  }
+
+  .portfolio-nav::before {
+    top: auto;
+    right: 12px;
+    bottom: 6px;
+    left: 12px;
+    width: auto;
+    height: 1px;
+  }
+
+  .portfolio-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-nav .nav-link {
+    flex: 0 0 auto;
+    border: 0;
+    padding: 7px 8px;
+    font-size: 9px;
+  }
+
+  .portfolio-nav .nav-link:hover,
+  .portfolio-nav .nav-link:focus-visible {
+    opacity: 1;
+  }
+}
+
+/*
+  LAPTOP IMAGE SIZE — change 1 to scale only the laptop illustration.
+  Sticker positions and sizes stay anchored to the original layout area.
+*/
+.laptop {
+  --laptop-scale: 1.2;
+  mix-blend-mode: normal;
+  transform: scale(var(--laptop-scale));
+  transform-origin: center;
+}
+
+/*
+  Easy sticker controls:
+  --x: left/right position inside the laptop lid (100% = right edge)
+  --y: up/down position inside the laptop lid (100% = bottom edge)
+  --size: sticker width. Increase it to make the sticker larger.
+  --label-size: hand-drawn text height, as a percentage of its sticker.
+*/
+
+/* The laptop lid area within the full MacBook image. */
+.sticker-field {
+  position: absolute;
+  z-index: 2;
+  left: 18.6%;
+  top: 25.8%;
+  width: 62.8%;
+  height: 64.2%;
+}
+
+.sticker-field .image-sticker {
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.sticker-field .image-sticker .sticker-background {
+  object-fit: cover;
+  transition: filter .2s ease;
+}
+
+/* Hand-drawn title art sits above the sticker and brightens on hover. */
+.sticker-field .image-sticker .sticker-title-image {
+  position: absolute;
+  z-index: 1;
+  left: var(--label-x, 50%);
+  top: var(--label-y, 50%);
+  width: auto;
+  height: var(--label-size, 88%);
+  object-fit: contain;
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--label-rotate, 0deg));
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+
+.sticker-field .sticker-contact .sticker-title-image {
+  height: var(--label-size, 150%);
+}
+
+.sticker-field .sticker-label {
+  position: absolute;
+  z-index: 1;
+  left: var(--label-x, 50%);
+  top: var(--label-y, 50%);
+  max-width: 90%;
+  padding: .45em .8em;
+  border-radius: 999px;
+  color: #fff5a8;
+  font: 400 clamp(12px, 1.5vw, 20px)/1 Lilita One, Arial, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+  text-transform: lowercase;
+  opacity: 1;
+  -webkit-text-stroke: .45px #7774a9;
+  text-shadow: 1.5px 1.5px 0 #7774a9;
+  transform: translate(-50%, -50%);
+  transition: opacity .2s ease, transform .2s ease, background .2s ease;
+  pointer-events: none;
+}
+
+.sticker-field .image-sticker:hover .sticker-background,
+.sticker-field .image-sticker:focus-visible .sticker-background {
+  filter: brightness(.52);
+}
+
+.sticker-field .image-sticker:hover .sticker-title-image,
+.sticker-field .image-sticker:focus-visible .sticker-title-image {
+  opacity: 1;
+}
+
+.sticker-field .image-sticker:hover .sticker-label,
+.sticker-field .image-sticker:focus-visible .sticker-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.04);
+  background: #fffaf0c7;
+}
+
+/* ABOUT — largest, upper left */
+.sticker-field .sticker-about {
+  --label-x: 18%;
+  --label-y: 57%;
+    --label-size: 50%;
+  --x: 25%;
+  --y: 20%;
+  --size: 60%;
+  aspect-ratio: 1/ 1;
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+
+.sticker-field .sticker-about:hover,
+.sticker-field .sticker-about:focus-visible {
+  transform: translate(-50%, -54%) rotate(-5deg) scale(1.04);
+}
+
+/* CONTACT + CV — large, upper right */
+.sticker-field .sticker-contact {
+  --label-x: 72%;
+  --label-y: 85%;
+  --label-size: 250%;
+  --x: 77%;
+  --y: 5%;
+  --size: 55%;
+  aspect-ratio: 3 / 1;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+
+.sticker-field .sticker-contact:hover,
+.sticker-field .sticker-contact:focus-visible {
+  transform: translate(-50%, -56%) scale(1.04);
+}
+
+/* SHORT FILMS — middle */
+.sticker-field .sticker-films {
+  --label-x: 50%;
+  --label-y: 95%;
+  --x: 67%;
+  --y: 40%;
+  --size: 40%;
+  transform: translate(-50%, -50%) rotate(7deg);
+}
+
+.sticker-field .sticker-films:hover,
+.sticker-field .sticker-films:focus-visible {
+  transform: translate(-50%, -56%) rotate(3deg) scale(1.05);
+}
+
+/* MARKETING + EVENTS — placed beside Short Films; adjust these three values freely. */
+.sticker-field .sticker-marketing {
+  --label-x: 50%;
+  --label-y: 50%;
+  --x: 35%;
+  --y: 65%;
+  --size: 40%;
+  aspect-ratio: .72 / 1;
+  transform: translate(-50%, -50%) rotate(-13deg);
+}
+
+.sticker-field .sticker-marketing:hover,
+.sticker-field .sticker-marketing:focus-visible {
+  transform: translate(-50%, -56%) rotate(-2deg) scale(1.05);
+}
+
+/* WRITINGS — lower left */
+.sticker-field .sticker-writing {
+  --label-x: 55%;
+  --label-y: 70%;
+  --label-size: 80%;
+  --x: 7%;
+  --y: 75%;
+  --size: 46%;
+  aspect-ratio: .95 / 1;
+  transform: translate(-50%, -50%) rotate(-10deg);
+}
+
+.sticker-field .sticker-writing:hover,
+.sticker-field .sticker-writing:focus-visible {
+  transform: translate(-50%, -56%) rotate(-4deg) scale(1.05);
+}
+
+/* DESIGNS — lower right */
+.sticker-field .sticker-design {
+  --label-x: 35%;
+  --label-y: 90%;
+  --label-size: 80%;
+  --label-rotate: -15deg;
+  --x: 90%;
+  --y: 70%;
+  --size: 45%;
+  aspect-ratio: .9 / 1;
+  transform: translate(-50%, -50%) rotate(20deg);
+}
+
+.sticker-field .sticker-design:hover,
+.sticker-field .sticker-design:focus-visible {
+  transform: translate(-50%, -56%) rotate(20deg) scale(1.05);
+}
+
+/* About page: keep the intro and portrait together in the first view. */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(180px, .8fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 58px);
+}
+
+.about-copy p {
+  max-width: none;
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.65;
+}
+
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: min(34svh, 340px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 38%;
+  margin: 0;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-top: 24px;
+}
+
+.contact-intro {
+  font-size: clamp(15px, 1.35vw, 18px) !important;
+  line-height: 1.65;
+}
+
+.contact-links a {
+  color: #9b6977;
+  border-bottom: 1px solid #c99ba3;
+  padding-bottom: 4px;
+  font: 18px var(--serif);
+  text-decoration: none;
+}
+
+.contact-card a { font-style: normal; }
+
+.essay-title {
+  color: inherit;
+  text-decoration: none;
+}
+
+.essay-title h3 { transition: color .18s ease; }
+.essay-title:hover h3,
+.essay-title:focus-visible h3 { color: var(--rose); }
+
+.film-still {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.film-watch-link {
+  display: block;
+  width: max-content;
+  margin-top: 18px;
+  color: #9b6977;
+  border-bottom: 1px solid #c99ba3;
+  padding-bottom: 4px;
+  font: 16px var(--serif);
+  text-decoration: none;
+}
+
+.film-watch-link:hover,
+.film-watch-link:focus-visible { color: var(--ink); }
+
+.project-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.project-links .film-watch-link { margin-top: 0; }
+
+.film-description {
+  max-width: 560px !important;
+  margin: 18px 0 !important;
+  font-size: clamp(13px, 1.1vw, 15px) !important;
+  line-height: 1.65 !important;
+}
+
+.pale-island-project { grid-template-columns: 1fr; }
+.pale-island-heading h3 { margin-bottom: 6px; }
+.pale-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pale-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.61;
+  object-fit: cover;
+  object-position: center;
+}
+.pale-island-copy { max-width: 760px; }
+
+.event-project > h3 { margin-top: 0; }
+.event-project > p:not(.role) {
+  max-width: 800px;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.7;
+}
+.event-gallery {
+  columns: 2;
+  column-gap: 14px;
+  margin-top: 28px;
+}
+.event-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 14px;
+  break-inside: avoid;
+}
+
+@media (max-width: 700px) {
+  .pale-gallery { gap: 8px; }
+  .event-gallery { columns: 1; }
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-copy p { font-size: 14px; }
+  .about-portrait { width: min(48%, 260px); height: min(22svh, 210px); }
+}
+
